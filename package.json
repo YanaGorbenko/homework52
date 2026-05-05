@@ -11,8 +11,6 @@
     "test": "vitest"
   },
   "dependencies": {
-    "-": "^0.0.1",
-    "D": "^1.0.0",
     "react-dom": "^19.2.5"
   },
   "devDependencies": {
