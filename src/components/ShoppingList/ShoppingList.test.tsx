@@ -9,12 +9,24 @@ describe('ShoppingList Component', () => {
     expect(root).toBeInTheDocument();
   });
 
-  it('Is the emptyMessage being rendered', async () => {
+  it('renders empty message', async () => {
     render(<ShoppingList />);
 
     expect(
       screen.getByText('No items yet. Add something!'),
     ).toBeInTheDocument();
+  });
+
+  it('removes empty message after adding an item', async () => {
+    render(<ShoppingList />);
+    const input = screen.getByPlaceholderText('Add item');
+    const addBtn = screen.getByText('Add');
+
+    await userEvent.type(input, 'Test item');
+    await userEvent.click(addBtn);
+    expect(
+      screen.queryByText('No items yet. Add something!'),
+    ).not.toBeInTheDocument();
   });
 
   it('can add an item', async () => {

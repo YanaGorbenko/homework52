@@ -21,7 +21,7 @@ export const ShoppingList = () => {
   };
 
   return (
-    <div data-testId="shopping-list" className={css.container}>
+    <div data-testid="shopping-list" className={css.container}>
       <h1 className={css.title}>Shopping list</h1>
       <div className={css.inputGroup}>
         <input
